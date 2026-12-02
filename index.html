@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LT3Prac Wiki</title>
+<meta name="description" content="Wiki for the LT3Prac Minecraft PvP practice network: modes, kits, maps, rules, and server IPs.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f3f5f9; --surface: #ffffff; --surface-2: #e9edf5; --fg: #141a2a; --muted: #566078;
+  --line: #d5dbe8; --accent: #1f5eff; --accent-fg: #ffffff; --accent-soft: #e0e9ff;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1220; --surface: #151c30; --surface-2: #1d2640; --fg: #e8ecf6; --muted: #98a3bf;
+    --line: #28324f; --accent: #6b94ff; --accent-fg: #0b1020; --accent-soft: #1c2a56; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 16px/1.65 var(--font-body); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; }
+header.top { padding-block: 40px 28px; }
+.eyebrow { font: 600 12px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 700 clamp(2.4rem, 7vw, 4rem)/1.02 var(--font-display); letter-spacing: -.02em; margin: 12px 0 14px; text-wrap: balance; }
+.lede { max-width: 62ch; color: var(--muted); font-size: 1.1rem; margin: 0; }
+.ips { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 26px; max-width: 640px; }
+.ip { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.ip .region { font: 700 12px/1 var(--font-mono); background: var(--accent); color: var(--accent-fg); padding: 6px 8px; border-radius: 4px; }
+.ip code { font: 700 15px/1.2 var(--font-mono); flex: 1; min-width: 0; overflow-wrap: anywhere; user-select: all; }
+.ip button { font: 600 12px/1 var(--font-body); border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); padding: 8px 10px; border-radius: 6px; cursor: pointer; }
+.ip button:hover { border-color: var(--accent); }
+.layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; align-items: start; padding-bottom: 64px; }
+nav.toc { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 2px; border-top: 1px solid var(--line); padding-top: 12px; }
+nav.toc .eyebrow { margin-bottom: 8px; }
+nav.toc a { color: var(--muted); text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 6px; border-left: 2px solid transparent; }
+nav.toc a:hover, nav.toc a.on { color: var(--fg); background: var(--surface-2); border-left-color: var(--accent); }
+article section { padding-block: 8px 28px; scroll-margin-top: 16px; }
+article h2 { font: 700 1.7rem/1.2 var(--font-display); letter-spacing: -.01em; margin: 24px 0 12px; text-wrap: balance; }
+article h3 { font: 700 1.05rem/1.3 var(--font-display); margin: 20px 0 6px; }
+article p { max-width: 68ch; margin: 0 0 12px; }
+article ul, article ol { max-width: 68ch; padding-left: 1.2rem; margin: 0 0 12px; }
+article li { margin-bottom: 6px; }
+.cats { display: grid; gap: 12px; }
+.cat { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 8px 16px; align-items: start; }
+.cat h3 { margin: 4px 0 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: 500 13px/1 var(--font-mono); background: var(--accent-soft); color: var(--fg); padding: 7px 10px; border-radius: 4px; }
+.note { background: var(--surface-2); border-radius: 8px; padding: 14px 16px; max-width: 68ch; }
+.note p:last-child { margin: 0; }
+.tag { display: inline-block; font: 600 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; background: var(--surface-2); color: var(--muted); padding: 5px 7px; border-radius: 4px; vertical-align: middle; margin-left: 6px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+.card h3 { margin-top: 0; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+footer { border-top: 1px solid var(--line); padding-block: 24px 40px; color: var(--muted); font-size: 14px; }
+@media (max-width: 800px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  nav.toc { position: static; flex-direction: row; overflow-x: auto; border-top: 0; padding: 0 0 8px; gap: 6px; }
+  nav.toc .eyebrow { display: none; }
+  nav.toc a { white-space: nowrap; background: var(--surface); border: 1px solid var(--line); border-left-width: 1px; }
+  .cat { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Minecraft PvP practice network</div>
+    <h1>LT3Prac Wiki</h1>
+    <p class="lede">Fast matches, customizable kits, and a wide range of PvP styles in one place. Pick a mode, load your layout, and fight.</p>
+    <div class="ips" aria-label="Server addresses">
+      <div class="ip"><span class="region">NA</span><code>lt3prac.net</code><button type="button" data-copy="lt3prac.net">Copy</button></div>
+      <div class="ip"><span class="region">EU</span><code>eu.lt3prac.net</code><button type="button" data-copy="eu.lt3prac.net">Copy</button></div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Contents">
+      <span class="eyebrow">Contents</span>
+      <a href="#about">About</a>
+      <a href="#modes">Game modes</a>
+      <a href="#play">Duels and queue</a>
+      <a href="#kits">Kit Rooms</a>
+      <a href="#maps">Maps and arenas</a>
+      <a href="#fair">Fair play</a>
+      <a href="#parties">Parties</a>
+      <a href="#cosmetics">Cosmetics</a>
+      <a href="#community">Community</a>
+      <a href="#rules">Rules</a>
+      <a href="#join">Join</a>
+    </nav>
+
+    <article>
+      <section id="about">
+        <h2>About LT3Prac</h2>
+        <p>LT3Prac is built for players who want fast matches, competitive improvement, and many modern PvP styles. The server focuses on responsive gameplay, customizable loadouts, and varied arenas, with modes from classic sword fighting to Crystal, Bed, SMP, Elytra, Mace, and more.</p>
+        <p>The idea is simple: jump into the PvP you enjoy without gathering resources or rebuilding a kit every match. Every mode has its own rules, equipment, maps, and pacing.</p>
+        <p>Whether you want a quick casual duel, a ranked challenge, a survival-style fight, or a large party match, LT3Prac makes it easy to get into action and keep improving.</p>
+      </section>
+
+      <section id="modes">
+        <h2>Game modes</h2>
+        <p>Modes are set up around their actual gameplay. A Crystal kit plays like Crystal PvP, a UHC kit supports UHC-style building and crafting, and a Bed kit supports the parts of Bed PvP that make the mode unique.</p>
+        <div class="cats">
+          <div class="cat"><h3>Classic PvP</h3><div class="chips"><span class="chip">Sword</span><span class="chip">Axe</span><span class="chip">Pot</span><span class="chip">Netherite Pot</span><span class="chip">UHC</span><span class="chip">Shieldless UHC</span></div></div>
+          <div class="cat"><h3>Explosive PvP</h3><div class="chips"><span class="chip">Crystal</span><span class="chip">Diamond Crystal</span><span class="chip">Creeper PvP</span><span class="chip">Cart PvP</span><span class="chip">Bed PvP</span></div></div>
+          <div class="cat"><h3>Survival-style PvP</h3><div class="chips"><span class="chip">SMP</span><span class="chip">Diamond SMP</span><span class="chip">Earlygame</span><span class="chip">Money SMP</span><span class="chip">OGV</span></div></div>
+          <div class="cat"><h3>Weapon and movement</h3><div class="chips"><span class="chip">Bow</span><span class="chip">Trident</span><span class="chip">Mace</span><span class="chip">SpearMace</span><span class="chip">Elytra</span><span class="chip">Manhunt</span></div></div>
+          <div class="cat"><h3>Competitive variants</h3><div class="chips"><span class="chip">MCTiers</span><span class="chip">PvPTiers</span><span class="chip">Ranked modes</span><span class="chip">Community rulesets</span></div></div>
+        </div>
+      </section>
+
+      <section id="play">
+        <h2>Duels and queue</h2>
+        <div class="grid2">
+          <div class="card"><h3>Duels</h3><p>Fight a specific person or set up a private match.</p></div>
+          <div class="card"><h3>Queue</h3><p>Find opponents quickly in the mode you select.</p></div>
+          <div class="card"><h3>Ranked</h3><p>A competitive progression path for players who want a challenge.</p></div>
+          <div class="card"><h3>Casual</h3><p>Practice, try kits, and play without the pressure of ranked.</p></div>
+        </div>
+      </section>
+
+      <section id="kits">
+        <h2>Kit Rooms</h2>
+        <p>Kit Rooms let you organize compatible kits around your own playstyle. Arrange items, set up allowed utility items, and save layouts for supported modes instead of using one fixed hotbar.</p>
+        <div class="note"><p>Customization stays fair. You can optimize organization and permitted kit choices, but you cannot create items or enchantments outside the rules of the mode.</p></div>
+      </section>
+
+      <section id="maps">
+        <h2>Maps and arenas</h2>
+        <p>Every mode connects to purpose-built arenas. Environments include open plains, deserts, badlands, end arenas, mushroom islands, survival-style maps, stadiums, and specialized combat spaces.</p>
+        <p>Maps are protected and reset between matches, so each fight starts clean. Modes that allow building, such as UHC-style gameplay, support player-placed blocks while the original arena stays protected.</p>
+      </section>
+
+      <section id="fair">
+        <h2>Fair competitive play</h2>
+        <ul>
+          <li>Mode rules match the style of PvP being played.</li>
+          <li>Kits are standardized for the selected mode.</li>
+          <li>Cosmetics do not grant combat power.</li>
+          <li>Arenas are reset and protected.</li>
+          <li>Explosives, anchors, crystals, beds, and other special mechanics are handled per mode.</li>
+          <li>Cheating, exploiting, lag abuse, and punishment evasion are not allowed.</li>
+        </ul>
+      </section>
+
+      <section id="parties">
+        <h2>Parties <span class="tag">In development</span></h2>
+        <p>The party system is expanding for friends and groups. The planned experience includes:</p>
+        <div class="chips" style="margin-bottom:12px"><span class="chip">Party chat</span><span class="chip">Invites</span><span class="chip">Team selection</span><span class="chip">Party FFA</span><span class="chip">Team fights</span><span class="chip">Match rounds</span><span class="chip">Polls</span><span class="chip">Warps</span><span class="chip">Spectators</span></div>
+        <p>Party gameplay is kept separate from standard duels and queue, so group features never interfere with normal PvP matches.</p>
+      </section>
+
+      <section id="cosmetics">
+        <h2>Progression and cosmetics</h2>
+        <p>Earn and use cosmetics such as tags, visual choices, and other non-combat personalization. LT3Prac is not pay-to-win: competitive kit strength comes from the mode rules, never from purchases.</p>
+      </section>
+
+      <section id="community">
+        <h2>Community and development</h2>
+        <p>LT3Prac is actively developed. New maps, modes, balancing updates, quality-of-life improvements, and community-requested features arrive over time.</p>
+        <p>Feedback matters most when it names the mode and map and clearly describes what happened.</p>
+      </section>
+
+      <section id="rules">
+        <h2>Rules</h2>
+        <ol>
+          <li>Do not cheat or use unfair modifications.</li>
+          <li>Do not exploit bugs, duplicate items, or intentionally lag the server.</li>
+          <li>Do not evade punishments with alternate accounts.</li>
+          <li>Respect other players and staff.</li>
+          <li>Report major bugs privately instead of spreading them.</li>
+        </ol>
+      </section>
+
+      <section id="join">
+        <h2>Join LT3Prac</h2>
+        <p>Add the server in Minecraft, choose a mode, build your layout, and start fighting.</p>
+        <div class="ips" style="margin-top:12px">
+          <div class="ip"><span class="region">NA</span><code>lt3prac.net</code><button type="button" data-copy="lt3prac.net">Copy</button></div>
+          <div class="ip"><span class="region">EU</span><code>eu.lt3prac.net</code><button type="button" data-copy="eu.lt3prac.net">Copy</button></div>
+        </div>
+      </section>
+    </article>
+  </div>
+  <footer>LT3Prac. PvP for every playstyle, all in one place.</footer>
+</div>
+
+<script>
+document.querySelectorAll('button[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var text = b.getAttribute('data-copy');
+    var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); };
+    var fallback = function () {
+      var code = b.parentNode.querySelector('code');
+      var r = document.createRange(); r.selectNodeContents(code);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      b.textContent = 'Selected';
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  });
+});
+var links = document.querySelectorAll('nav.toc a');
+if ('IntersectionObserver' in window) {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) {
+        links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('article section').forEach(function (s) { io.observe(s); });
+}
+</script>
+</body>
+</html>
